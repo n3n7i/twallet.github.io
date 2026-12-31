@@ -211,7 +211,7 @@ async function menuHandler(){
       }
 
     if (lastReq == this.id){
-      xcons.log("Balance " + res3/1000000000 + " Sol");
+      xcons.log("Balance " + Number(res3)/1000000000 + " Sol");
 
       RecentBal = res3;}
 
@@ -1074,9 +1074,17 @@ async function printFile(file) {
   };
   await reader.readAsText(file);
   console.log("key loaded?");
-  console.log(loadkey);
-  console.log(loadpub);
+  //console.log(loadkey);
+  //console.log(loadpub);
+  setTimeout(loadkey_patch, 1000);
 }
+
+
+async function loadkey_patch(){
+  loadkey = await loadkey;
+  loadpub = loadkey.publicKey;
+  xpubkey.log("pubkey: "+loadpub.toBase58());
+  }
 
 
 var rData_pf = [];
