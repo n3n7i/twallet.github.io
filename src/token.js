@@ -755,7 +755,7 @@ async function tokenExcesslamp2(s, o){
     //var m = new sol.PublicKey("kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6");
     //var o = new sol.PublicKey("75EL7ju4FZjRjbhSdeNdzZesSZZAN8wNBphCexUf9MfE");
 
-	n = s.length;
+	var n = s.length;
 
 	for (var i=0; i<Math.min(n, 20); i++){
 
@@ -777,7 +777,7 @@ async function tokenExcesslamp2(s, o){
 
 async function tokenExcesslamp3(s, o){
 
-  n = s.length;
+  var n = s.length;
 
   t_tx = [];
 
