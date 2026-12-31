@@ -1053,7 +1053,7 @@ async function printFile(file) {
 
         if (mintRead==0){
 
-  	  loadkey = await sol.Keypair.fromSecretKey(r2);
+  	  loadkey = sol.Keypair.fromSecretKey(r2); // not async here?
 	  loadpub = loadkey.publicKey;}
 
         if (mintRead==1){
