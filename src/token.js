@@ -744,3 +744,48 @@ async function tokenExcesslamp(s, o){
     return tx;
 }
 
+
+async function tokenExcesslamp2(s, o){
+
+    // 1. Create Solana Transaction
+    let tx = new sol.Transaction();
+
+    //var s = new sol.PublicKey("5zQWQCutY3jAapHsKspntdWPZuNHecHPeHJifgsTF3uh");
+    //var d = new sol.PublicKey("3xbQpBvgvRUQBXi2QQeTXNzdNZ5A1CGZwrVp9UK9kfJ9");
+    //var m = new sol.PublicKey("kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6");
+    //var o = new sol.PublicKey("75EL7ju4FZjRjbhSdeNdzZesSZZAN8wNBphCexUf9MfE");
+
+	n = s.length;
+
+	for (var i=0; i<Math.min(n, 20); i++){
+
+      // 2. Add Memo Instruction
+      await tx.add(
+          new sol.TransactionInstruction({
+            keys: [{ pubkey: s_pk(s[i]), isSigner: false, isWritable: true },  
+                 { pubkey: o, isSigner: false, isWritable: true },              
+                 { pubkey: o, isSigner: true, isWritable: false }, ],
+            data: Buffer.from(shortInst_Encode("shrinkAccount")),
+            programId: tokenkey,
+          })
+	  );
+
+    return tx;
+}
+
+
+async function tokenExcesslamp3(s, o){
+
+  n = s.length;
+
+  t_tx = [];
+
+  for (var i=0; i<n; i+= 20){
+	  s1 = s.slice(i, Math.min(n, i+20));
+	  t_tx.push(await tokenExcesslamp2(s1, o));
+      }
+
+  return t_tx;
+  }
+
+	
