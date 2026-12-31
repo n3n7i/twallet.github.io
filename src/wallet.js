@@ -1127,9 +1127,11 @@ function token(id, amount, dec){
   this.decimals = dec;
   }
 
+var wallet_Addrs = [];
+
 function getRes(r, xClear=true){
 
-  if (xClear) wallet_Tok = [];
+  if (xClear){ wallet_Tok = []; wallet_Addrs = []; }
 
   var lamptot = 0;
 
@@ -1167,9 +1169,11 @@ function getRes(r, xClear=true){
 
     lamptot += Number(r.value[i].account.lamports);
 
+	wallet_Addrs.push(r.value[i].pubkey.toBase58());
+
     if (r.value[i].account.data.parsed.info.tokenAmount.decimals > 0)
       wallet_Tok.push(new token(r.value[i].account.data.parsed.info.mint, val, r.value[i].account.data.parsed.info.tokenAmount.decimals));
-    }
+    } 
   Xstr = Xstr + zstr;
   Xstr = Xstr + "</table>";
 
