@@ -1027,7 +1027,7 @@ async function urlReader(prom){
 
 // solana readFile //
 
-function readx(z){
+async function readx(z){
   var f = z.files[0];
   oldval = f;
   //alert(f.size);
