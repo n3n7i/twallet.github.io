@@ -68,7 +68,7 @@ async function menuHandler(){
     mintRead=0;
     if (xfinp.files.length == 1){
       xcons.log(xfinp.files[0].name + " " + xfinp.files[0].size);
-      readx(xfinp);
+      await readx(xfinp); //?
       }
     }
 
@@ -1042,7 +1042,7 @@ async function printFile(file) {
   const reader = new FileReader();
   reader.onload = (evt) => {
     console.log(evt.target.result);
-    loadkey = evt.target.result;
+    loadkey = evt.target.result; //?
     var r1 = JSON.parse(loadkey);
     var r2 = new Uint8Array(r1);
     console.log(r2.length);
