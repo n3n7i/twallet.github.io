@@ -1032,6 +1032,7 @@ async function readx(z){
   oldval = f;
   //alert(f.size);
   if (f.type == "text/html") printFile(f);
+  if (f.type == "text/plain") printFile(f);
   if (f.type == "application/json") printFile(f);
   if (f.type == "") printFile(f);
   console.log(f.type);
