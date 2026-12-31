@@ -1072,7 +1072,10 @@ async function printFile(file) {
 
         xpubkey.log("pubkey: "+loadpub.toBase58())
   };
-  reader.readAsText(file);
+  await reader.readAsText(file);
+  console.log("key loaded?");
+  console.log(loadkey);
+  console.log(loadpub);
 }
 
 
