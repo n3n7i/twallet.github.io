@@ -1038,7 +1038,7 @@ function readx(z){
   }
 
 
-function printFile(file) {
+async function printFile(file) {
   const reader = new FileReader();
   reader.onload = (evt) => {
     console.log(evt.target.result);
@@ -1053,7 +1053,7 @@ function printFile(file) {
 
         if (mintRead==0){
 
-  	  loadkey = sol.Keypair.fromSecretKey(r2);
+  	  loadkey = await sol.Keypair.fromSecretKey(r2);
 	  loadpub = loadkey.publicKey;}
 
         if (mintRead==1){
