@@ -77,6 +77,11 @@ function shortInst_Encode(xtype){
 
     res[0] = 1;}
 
+  if (xtype == "shrinkAccount"){
+
+    res[0] = 38;}
+
+
   return res;}
 
 
@@ -705,6 +710,33 @@ async function tokenRevokeInst2(s, o){
           keys: [{ pubkey: s, isSigner: false, isWritable: true },  
                  { pubkey: o, isSigner: true, isWritable: false }, ],
           data: Buffer.from([5]),
+          programId: tokenkey,
+        })
+	);
+
+    return tx;
+}
+
+
+
+async function tokenExcesslamp(s, o){
+
+    // 1. Create Solana Transaction
+    let tx = new sol.Transaction();
+
+    //var s = new sol.PublicKey("5zQWQCutY3jAapHsKspntdWPZuNHecHPeHJifgsTF3uh");
+    //var d = new sol.PublicKey("3xbQpBvgvRUQBXi2QQeTXNzdNZ5A1CGZwrVp9UK9kfJ9");
+    //var m = new sol.PublicKey("kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6");
+    //var o = new sol.PublicKey("75EL7ju4FZjRjbhSdeNdzZesSZZAN8wNBphCexUf9MfE");
+
+
+    // 2. Add Memo Instruction
+    await tx.add(
+        new sol.TransactionInstruction({
+          keys: [{ pubkey: s, isSigner: false, isWritable: true },  
+                 { pubkey: o, isSigner: false, isWritable: true },              
+                 { pubkey: o, isSigner: true, isWritable: false }, ],
+          data: Buffer.from(shortInst_Encode("shrinkAccount")),
           programId: tokenkey,
         })
 	);
