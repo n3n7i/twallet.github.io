@@ -1157,7 +1157,7 @@ function getRes(r, xClear=true){
 
     var val = r.value[i].account.data.parsed.info.tokenAmount.amount / (10**r.value[i].account.data.parsed.info.tokenAmount.decimals);
 
-    lamptot += r.value[i].account.lamports;
+    lamptot += Number(r.value[i].account.lamports);
 
     if (r.value[i].account.data.parsed.info.tokenAmount.decimals > 0)
       wallet_Tok.push(new token(r.value[i].account.data.parsed.info.mint, val, r.value[i].account.data.parsed.info.tokenAmount.decimals));
